@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Hadi Mostafa — AI Research &amp; Computer Engineering</title>
+  <meta name="description" content="Hadi Mostafa is a computer engineering student and AI researcher at Beirut Arab University. Explore his work in federated learning, computer vision and embedded systems.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="Hadi Mostafa — Research &amp; Engineering">
+  <meta property="og:description" content="Projects and publications in computer vision, healthcare AI and embedded systems.">
+  <meta property="og:type" content="website">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="assets/dm-sans.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/hadi-mostafa.jpg">
+  <link rel="stylesheet" href="style.css">
+  <script src="projects.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a href="#home" class="skip">Skip to content</a>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="mark" viewBox="0 0 62 32">
+      <path fill="currentColor" stroke="none" d="M1 2h7v11h10V2h7l10 15L45 2h7v28h-7V14L35 28 25 14v16h-7V19H8v11H1z"/>
+      <circle fill="var(--blue)" stroke="none" cx="58.5" cy="27" r="3.5"/>
+    </symbol>
+    <symbol id="burst" viewBox="0 0 32 32"><path d="M16 0v32M0 16h32M8 2l16 28M2 8l28 16M2 24 30 8M8 30 24 2" stroke-width="3.6" stroke-linecap="butt"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.35"/><rect x="14" y="3" width="7" height="7" rx="1.35"/><rect x="3" y="14" width="7" height="7" rx="1.35"/><rect x="14" y="14" width="7" height="7" rx="1.35"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8M8 16h6"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13M7 10l5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M21 11.5c0 4.7-4 8.5-9 8.5-1.4 0-2.8-.3-4-.8l-5 1.7L4.4 16A8 8 0 0 1 3 11.5C3 6.8 7 3 12 3s9 3.8 9 8.5Z"/><path d="M8 11.5h.1M12 11.5h.1M16 11.5h.1" stroke-width="2.2"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.57.1.78-.25.78-.55v-2.14c-3.19.69-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.95.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.27-5.23-5.68 0-1.25.44-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.96 10.96 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.81 1.18 1.84 1.18 3.09 0 4.42-2.69 5.38-5.25 5.67.42.36.78 1.06.78 2.14v3.15c0 .3.21.66.79.55A11.5 11.5 0 0 0 12 .8Z"/></symbol>
+    <symbol id="linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3.2 1.5h17.6c.94 0 1.7.76 1.7 1.7v17.6c0 .94-.76 1.7-1.7 1.7H3.2c-.94 0-1.7-.76-1.7-1.7V3.2c0-.94.76-1.7 1.7-1.7ZM5 9.3v10h3.1v-10H5Zm1.55-5.05a1.8 1.8 0 1 0 .01 3.6 1.8 1.8 0 0 0-.01-3.6Zm3.6 5.05v10h3.1v-4.95c0-1.3.25-2.55 1.86-2.55 1.58 0 1.61 1.48 1.61 2.64v4.86h3.1v-5.48c0-2.69-.58-4.76-3.73-4.76-1.5 0-2.51.83-2.92 1.62h-.04V9.3h-2.98Z"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4c0-1.1-.9-2-2-2H4a2 2 0 0 0-2 2v9c0 1.1.9 2 2 2h1"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+  </svg>
+  <header class="header">
+    <div class="wrap mast">
+      <a class="logo" href="#home" aria-label="Hadi Mostafa home"><svg aria-hidden="true"><use href="#mark"/></svg></a>
+      <nav id="nav" aria-label="Main">
+        <a href="#home" aria-current="location">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#research">Research</a>
+        <a href="#experience">Experience</a>
+        <a href="#about">About</a>
+      </nav>
+      <div class="head-end">
+        <a href="#contact" class="btn ink"><svg aria-hidden="true"><use href="#chat"/></svg>Let’s connect</a>
+        <button type="button" class="menu" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="home" class="hero" aria-labelledby="name">
+      <div class="pattern"></div>
+      <canvas id="field" aria-hidden="true"></canvas>
+      <div class="wrap intro">
+        <div class="copy">
+          <div class="kicker"><svg aria-hidden="true"><use href="#burst"/></svg> Hi, I’m</div>
+          <h1 id="name">Hadi Mostafa<span>.</span></h1>
+          <p class="bio">I’m a <strong>computer engineering student</strong> and <strong>AI researcher</strong> at Beirut Arab University. I work on medical imaging, computer vision, and embedded systems.</p>
+          <div class="actions">
+            <a class="btn primary" href="#projects"><svg aria-hidden="true"><use href="#grid"/></svg>View projects</a>
+            <a class="btn outline" href="Hadi-Mostafa-CV.pdf" download><svg aria-hidden="true"><use href="#download"/></svg>Download CV</a>
+          </div>
+          <div class="social">
+            <a aria-label="Hadi on GitHub" href="https://github.com/hadi-mostafa-27"><svg aria-hidden="true"><use href="#github"/></svg></a>
+            <a aria-label="Hadi on LinkedIn" href="https://www.linkedin.com/in/hadi-mostafa-a97bb6365/"><svg aria-hidden="true"><use href="#linkedin"/></svg></a>
+            <span class="bar"></span>
+            <span class="location"><svg aria-hidden="true"><use href="#pin"/></svg> Lebanon</span>
+          </div>
+        </div>
+        <div class="portrait">
+          <svg class="headshot" role="img" aria-label="Portrait of Hadi Mostafa" viewBox="0 0 1254 1254" xmlns="http://www.w3.org/2000/svg">
+            <defs><clipPath id="silhouette">
+              <path d="M0 1254V1130 L19 1015 Q27 935 38 912 Q43 904 53 901
+              L214 843 259 823 340 783 393 753 Q421 737 433 721 L464 678
+              Q451 673 442 657 Q419 616 412 565 Q406 535 407 498 L405 461
+              Q401 441 407 410 L411 379 403 370 405 354 397 339 399 336 393 330
+              398 327 394 324 398 316 394 311 403 302 408 281 412 250 421 219
+              Q410 193 421 162 L438 139 438 136 449 125 449 121 474 96 475 93 493 83
+              491 80 506 72 503 69 519 65 520 61 551 54 548 49 563 50 579 44 576 40
+              591 44 605 41 614 43 616 39 642 42 651 40 669 43 674 39 679 42 686 38
+              695 44 700 40 727 54 733 52 754 63 757 61 779 77 782 75 809 97 814 96
+              836 118 845 123 852 134 852 137 864 150 866 157 872 164 873 175
+              Q888 211 885 246 L878 282 875 315 871 353 865 383 Q879 419 859 460
+              Q844 505 823 518 L804 528 Q787 557 787 613 L788 633 805 661 823 681 846 710 895 752
+              955 782 1048 832 1135 873 1209 903 Q1233 911 1238 939 L1254 1090V1254Z"/>
+            </clipPath></defs>
+            <image href="assets/hadi-mostafa.jpg" width="1254" height="1254" clip-path="url(#silhouette)"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+    <section id="projects" class="wrap block" aria-labelledby="works-title">
+      <div class="section-top">
+        <h2 id="works-title">Selected projects<span>.</span></h2>
+        <button id="all-work" class="text-btn" type="button" aria-expanded="false" aria-controls="archive"><svg aria-hidden="true"><use href="#list"/></svg><span>All projects</span></button>
+      </div>
+      <div id="features" class="features"></div>
+      <div id="archive" hidden>
+        <div class="tools">
+          <div id="filters" role="group" aria-label="Filter by topic"></div>
+          <label class="search"><svg aria-hidden="true"><use href="#search"/></svg><input id="query" type="search" placeholder="Search projects" aria-label="Search by name or technology"></label>
+        </div>
+        <div id="results"></div>
+        <div class="index-note"><span id="total" role="status"></span><span>Also on GitHub &nbsp; <a href="https://github.com/hadi-mostafa-27/FLamby">FLamby</a>, my fork of Owkin’s federated learning benchmark.</span></div>
+      </div>
+      <noscript><p>Explore my projects on <a href="https://github.com/hadi-mostafa-27">GitHub</a>.</p></noscript>
+    </section>
+    <section class="papers" id="research" aria-labelledby="papers-title">
+      <div class="wrap block">
+        <div class="section-top"><h2 id="papers-title">Research<span>.</span></h2><p class="mono">IEEE ICONET &nbsp; / &nbsp; OCT 2026</p></div>
+        <article class="paper">
+          <img class="study" src="assets/federated-study.webp" width="1254" height="1254" loading="lazy" alt="Illustration of three hospitals connected to a shared model">
+          <div><div class="label">Federated learning</div>
+            <h3>Interpretable Federated Learning for Pneumonia Detection: A Data Locality Baseline</h3>
+            <p class="authors"><strong>Hadi Mostafa</strong>, Rein Ghattas, Imane Haidar</p>
+            <p>Can hospitals train a shared model while keeping X-rays local? We compared FedAvg and FedProx across simulated hospitals with different amounts of data and different proportions of pneumonia cases.</p>
+          </div>
+          <div class="refs"><a href="https://doi.org/10.1109/ICONET71383.2026.11794795" class="btn outline"><svg aria-hidden="true"><use href="#file"/></svg>Read paper</a><button type="button" class="cite text-btn"><svg aria-hidden="true"><use href="#copy"/></svg>Copy citation</button></div>
+        </article>
+        <article class="paper">
+          <img class="study" src="assets/gaze-study.webp" width="1254" height="1254" loading="lazy" alt="Illustration of facial landmarks and gaze direction">
+          <div><div class="label">Computer vision</div>
+            <h3>EngageSense AI: A Lightweight Rule Based Approach for Student Engagement Monitoring</h3>
+            <p class="authors"><strong>Hadi Mostafa</strong>, Rein Ghattas, Imane Haidar, Mohammad Ayache</p>
+            <p>We tested whether simple rules based on gaze and head position could estimate visible signs of engagement. On 1,000 annotated frames, the system matched human labels 82.2% of the time and ran at about 25 frames per second on a CPU.</p>
+          </div>
+          <div class="refs"><a href="https://doi.org/10.1109/ICONET71383.2026.11794728" class="btn outline"><svg aria-hidden="true"><use href="#file"/></svg>Read paper</a><button type="button" class="cite text-btn"><svg aria-hidden="true"><use href="#copy"/></svg>Copy citation</button></div>
+        </article>
+      </div>
+    </section>
+    <section class="wrap block" id="experience" aria-labelledby="exp-title">
+      <h2 id="exp-title">Experience<span>.</span></h2>
+      <div class="timeline">
+        <article>
+          <div class="role-head">
+            <a class="organization" href="https://www.huawei.com/en/" aria-label="Huawei website"><img src="assets/huawei.png" width="266" height="60" loading="lazy" alt="Huawei"></a>
+            <div class="label">Summer 2026</div>
+          </div>
+          <h3>AI &amp; security intern</h3>
+          <div class="place">Huawei, Lebanon</div>
+          <p>Completed Huawei ICT Academy’s HCIA-AI and HCIA-Security courses, covering machine learning and network security.</p>
+        </article>
+        <article>
+          <div class="role-head">
+            <a class="organization university" href="https://www.bau.edu.lb/" aria-label="Beirut Arab University website"><img src="assets/bau.png" width="283" height="78" loading="lazy" alt="Beirut Arab University"></a>
+            <div class="label">Jun – Sep 2025</div>
+          </div>
+          <h3>Research intern</h3>
+          <div class="place">Beirut Arab University</div>
+          <p>I co-developed a healthcare digital twin that brings together records from three simulated hospitals. I integrated a record-based AI assistant and interactive 3D models of the heart, lungs, and liver.</p>
+        </article>
+        <figure class="twin">
+          <button type="button" data-project="digital-twin" aria-haspopup="dialog" aria-label="View healthcare digital twin project details">
+            <img src="assets/twin.webp" width="1672" height="941" loading="lazy" alt="Concept illustration of a digital twin interface showing 3D heart, lung and liver models">
+            <span class="more"><svg aria-hidden="true"><use href="#plus"/></svg></span>
+          </button>
+          <figcaption>Healthcare digital twin <span>Concept illustration</span></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="about" class="wrap block split" aria-labelledby="about-title">
+      <div><h2 id="about-title">About me<span>.</span></h2></div>
+      <div class="story">
+        <p class="lead">I want to understand where a model works, where it fails, and what evidence would let us tell the difference.</p>
+        <p>That question took me from classifying chest X-rays with a single model to testing what happens when hospitals train together. It also shapes how I build systems like DriveSafe, where a camera reading can trigger a real alarm.</p>
+        <p>I’m studying computer engineering at Beirut Arab University in Lebanon, with graduation expected in 2027. I’m especially interested in graduate research on reliable machine learning for healthcare.</p>
+        <dl>
+          <div><dt>Programming</dt><dd>Python, C, C++, Java, VHDL, Assembly</dd></div>
+          <div><dt>Machine learning</dt><dd>PyTorch, OpenCV, MediaPipe, YOLO, Grad-CAM</dd></div>
+          <div><dt>Systems</dt><dd>FastAPI, Docker, SQL, MQTT, ESP32, ESP8266</dd></div>
+          <div><dt>Languages</dt><dd>Arabic and English</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+  <footer id="contact">
+    <div class="wrap">
+      <svg class="spark" aria-hidden="true"><use href="#burst"/></svg>
+      <h2>Let’s connect.</h2>
+      <p>I’d love to hear about research opportunities and engineering projects.</p>
+      <div class="actions">
+        <a class="btn" href="https://www.linkedin.com/in/hadi-mostafa-a97bb6365/"><svg aria-hidden="true"><use href="#linkedin"/></svg>LinkedIn</a>
+        <a class="btn" href="https://github.com/hadi-mostafa-27"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+      </div>
+      <div class="footline"><span>© <span id="year">2026</span> Hadi Mostafa</span><a href="#home">Back to top</a></div>
+    </div>
+  </footer>
+  <dialog id="detail" aria-labelledby="detail-title">
+    <button type="button" aria-label="Close details" class="close"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <div class="detail-content"></div>
+  </dialog>
+  <div id="notice" role="status"></div>
+</body>
+</html>
