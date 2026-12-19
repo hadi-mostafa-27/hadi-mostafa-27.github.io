@@ -12,12 +12,20 @@
   <meta name="referrer" content="no-referrer">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" as="font" href="assets/dm-sans.woff2" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" href="assets/hadi-mostafa.jpg">
+  <link rel="preload" as="image" href="assets/portrait.webp">
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch {}
+  </script>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="appearance.css">
+  <script defer src="particles.js"></script>
   <script src="projects.js" defer></script>
   <script src="main.js" defer></script>
 </head>
 <body>
+  <canvas id="sparks" aria-hidden="true"></canvas>
   <a href="#home" class="skip">Skip to content</a>
   <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
     <symbol id="mark" viewBox="0 0 62 32">
@@ -49,6 +57,10 @@
         <a href="#about">About</a>
       </nav>
       <div class="head-end">
+        <button class="theme-switch" type="button" aria-label="Switch to dark mode">
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></svg>
+        </button>
         <a href="#contact" class="btn ink"><svg aria-hidden="true"><use href="#chat"/></svg>Let’s connect</a>
         <button type="button" class="menu" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span><span></span></button>
       </div>
@@ -65,7 +77,7 @@
           <p class="bio">I’m a <strong>computer engineering student</strong> and <strong>AI researcher</strong> at Beirut Arab University. I work on medical imaging, computer vision, and embedded systems.</p>
           <div class="actions">
             <a class="btn primary" href="#projects"><svg aria-hidden="true"><use href="#grid"/></svg>View projects</a>
-            <a class="btn outline" href="Hadi-Mostafa-CV.pdf" download><svg aria-hidden="true"><use href="#download"/></svg>Download CV</a>
+            <a class="btn outline" href="Hadi-Mostafa-CV.pdf" download="Academic_CV.pdf"><svg aria-hidden="true"><use href="#download"/></svg>Download CV</a>
           </div>
           <div class="social">
             <a aria-label="Hadi on GitHub" href="https://github.com/hadi-mostafa-27"><svg aria-hidden="true"><use href="#github"/></svg></a>
@@ -75,24 +87,7 @@
           </div>
         </div>
         <div class="portrait">
-          <svg class="headshot" role="img" aria-label="Portrait of Hadi Mostafa" viewBox="0 0 1254 1254" xmlns="http://www.w3.org/2000/svg">
-            <defs><clipPath id="silhouette">
-              <path d="M0 1254V1130 L19 1015 Q27 935 38 912 Q43 904 53 901
-              L214 843 259 823 340 783 393 753 Q421 737 433 721 L464 678
-              Q451 673 442 657 Q419 616 412 565 Q406 535 407 498 L405 461
-              Q401 441 407 410 L411 379 403 370 405 354 397 339 399 336 393 330
-              398 327 394 324 398 316 394 311 403 302 408 281 412 250 421 219
-              Q410 193 421 162 L438 139 438 136 449 125 449 121 474 96 475 93 493 83
-              491 80 506 72 503 69 519 65 520 61 551 54 548 49 563 50 579 44 576 40
-              591 44 605 41 614 43 616 39 642 42 651 40 669 43 674 39 679 42 686 38
-              695 44 700 40 727 54 733 52 754 63 757 61 779 77 782 75 809 97 814 96
-              836 118 845 123 852 134 852 137 864 150 866 157 872 164 873 175
-              Q888 211 885 246 L878 282 875 315 871 353 865 383 Q879 419 859 460
-              Q844 505 823 518 L804 528 Q787 557 787 613 L788 633 805 661 823 681 846 710 895 752
-              955 782 1048 832 1135 873 1209 903 Q1233 911 1238 939 L1254 1090V1254Z"/>
-            </clipPath></defs>
-            <image href="assets/hadi-mostafa.jpg" width="1254" height="1254" clip-path="url(#silhouette)"/>
-          </svg>
+          <img class="headshot" src="assets/portrait.webp" width="2048" height="2048" fetchpriority="high" alt="Portrait of Hadi Mostafa">
         </div>
       </div>
     </section>
@@ -108,7 +103,7 @@
           <label class="search"><svg aria-hidden="true"><use href="#search"/></svg><input id="query" type="search" placeholder="Search projects" aria-label="Search by name or technology"></label>
         </div>
         <div id="results"></div>
-        <div class="index-note"><span id="total" role="status"></span><span>Also on GitHub &nbsp; <a href="https://github.com/hadi-mostafa-27/FLamby">FLamby</a>, my fork of Owkin’s federated learning benchmark.</span></div>
+        <div class="index-note"><span id="total" role="status"></span></div>
       </div>
       <noscript><p>Explore my projects on <a href="https://github.com/hadi-mostafa-27">GitHub</a>.</p></noscript>
     </section>
@@ -165,6 +160,19 @@
         </figure>
       </div>
     </section>
+    <section id="certifications" class="wrap block credentials" aria-labelledby="cert-title">
+      <div class="section-top"><h2 id="cert-title">Selected certifications<span>.</span></h2>
+        <a class="text-btn" href="https://www.linkedin.com/in/hadi-mostafa-a97bb6365/details/certifications/">All credentials on LinkedIn</a>
+      </div>
+      <div class="cert-list">
+        <a class="credential" href="https://www.coursera.org/account/accomplishments/specialization/certificate/Y2X9VBTNK99N"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6.5"/><path d="m9 9 2 2 4-4M8 14l-1 8 5-3 5 3-1-8"/></svg><span><strong>AI for Medicine</strong><small>DeepLearning.AI · Specialization</small></span></a>
+        <a class="credential" href="https://www.coursera.org/account/accomplishments/records/L6ACBP1NZ8SX"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6.5"/><path d="m9 9 2 2 4-4M8 14l-1 8 5-3 5 3-1-8"/></svg><span><strong>Generative AI with Large Language Models</strong><small>DeepLearning.AI · Course</small></span></a>
+        <a class="credential" href="https://www.coursera.org/account/accomplishments/records/SPAMAYKM5NTO"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6.5"/><path d="m9 9 2 2 4-4M8 14l-1 8 5-3 5 3-1-8"/></svg><span><strong>Convolutional Neural Networks</strong><small>DeepLearning.AI · Course</small></span></a>
+        <a class="credential" href="https://www.coursera.org/account/accomplishments/records/QUM3FBDK1O0S"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6.5"/><path d="m9 9 2 2 4-4M8 14l-1 8 5-3 5 3-1-8"/></svg><span><strong>Sequence Models</strong><small>DeepLearning.AI · Course</small></span></a>
+        <a class="credential" href="https://www.coursera.org/account/accomplishments/specialization/certificate/8M146F0A162S"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6.5"/><path d="m9 9 2 2 4-4M8 14l-1 8 5-3 5 3-1-8"/></svg><span><strong>AI for Good</strong><small>DeepLearning.AI · Specialization</small></span></a>
+        <a class="credential" href="https://www.coursera.org/account/accomplishments/records/2V398QKEU7AM"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6.5"/><path d="m9 9 2 2 4-4M8 14l-1 8 5-3 5 3-1-8"/></svg><span><strong>ChatGPT Advanced Data Analysis</strong><small>Vanderbilt University · Course</small></span></a>
+      </div>
+    </section>
     <section id="about" class="wrap block split" aria-labelledby="about-title">
       <div><h2 id="about-title">About me<span>.</span></h2></div>
       <div class="story">
@@ -185,6 +193,10 @@
       <svg class="spark" aria-hidden="true"><use href="#burst"/></svg>
       <h2>Let’s connect.</h2>
       <p>I’d love to hear about research opportunities and engineering projects.</p>
+      <div class="direct">
+        <a href="mailto:hadimos567@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>hadimos567@gmail.com</a>
+        <a href="https://wa.me/96176132539" aria-label="WhatsApp +961 76 132 539"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.4-5A9.6 9.6 0 1 1 8 20Z"/><path fill="currentColor" stroke="none" d="M8.1 7c.4-.4 1.4-.5 1.7.1l1 2.3c.1.4-.6 1.1-1 1.5.6 1.3 2 2.7 3.5 3.2.4-.3 1-1.5 1.6-1.3l2.1 1c.5.2.4 1.3-.1 2-1.6 2.4-6.1-.5-7.8-2.4C7.6 11.7 6.1 9 8.1 7Z"/></svg>+961 76 132 539</a>
+      </div>
       <div class="actions">
         <a class="btn" href="https://www.linkedin.com/in/hadi-mostafa-a97bb6365/"><svg aria-hidden="true"><use href="#linkedin"/></svg>LinkedIn</a>
         <a class="btn" href="https://github.com/hadi-mostafa-27"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>

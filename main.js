@@ -39,6 +39,18 @@ updateNavigation();
 $('#year').textContent = new Date().getFullYear();
 
 // Project cards and the searchable index use the same entries.
+const photos = {
+  federated:['federated'], engage:['engage'], signbridge:['signbridge'], drive:['drive'],
+  'digital-twin':['twin'], medxfer:['medxfer'], emo:['emo'], door:['door'],
+  visulang:['visulang'], faces:['faces'], sift:['sift','sift-keypoints'], flow:['flow','flow-dense'],
+  access:['access','access-switches'], sorting:['sorting','sort-bogo']
+};
+function cover(p) {
+  if (p.image || p.detailImage) return p.image || p.detailImage;
+  if (['emo','medblock','cognicheck','simulator'].includes(p.id)) return p.id;
+  return 'projects/' + photos[p.id][0];
+}
+const liProjects = 'https://www.linkedin.com/in/hadi-mostafa-a97bb6365/details/projects/';
 const features = $('#features'), archive = $('#archive'), toggle = $('#all-work');
 const filters = $('#filters'), query = $('#query'), results = $('#results');
 const plus = '<span class="more">' + icon('plus') + '</span>';
@@ -59,6 +71,7 @@ function filter() {
   });
   results.innerHTML = matched.map(p => `
     <button type="button" data-project="${p.id}" class="row" aria-haspopup="dialog">
+      <img class="row-image" loading="lazy" width="104" height="72" src="assets/${cover(p)}.webp" alt="">
       <span class="label">${p.topic}</span>
       <span class="row-main"><span class="row-heading">${p.name}</span><span class="summary">${p.summary}</span></span>
       ${plus}
@@ -101,17 +114,20 @@ function external(root) {
 }
 external(document);
 function projectDetail(p) {
-  const image = p.detailImage || p.image;
+  const image = cover(p);
+  const shots = (photos[p.id] || []).filter(pic => 'projects/' + pic !== image);
+  const isPhoto = image.startsWith('projects/');
   panel.innerHTML = `
-    ${image ? '<img src="assets/' + image + '.webp" alt="">' : ''}
+    <div class="detail-cover ${isPhoto ? 'original' : ''}"><img src="assets/${image}.webp" alt="${p.name} ${isPhoto ? 'project image' : 'concept illustration'}"></div>
     <div class="detail-text">
       <div class="label">${p.status || p.topic}</div>
       <h2 id="detail-title">${p.name}</h2>
-      ${p.detailImage ? '<span class="credit">AI-generated concept illustration</span>' : ''}
+      ${isPhoto ? '' : '<span class="credit">Concept illustration</span>'}
       <div class="tags">${p.stack.map(tag => '<span>' + tag + '</span>').join('')}</div>
       ${p.body.map(line => '<p>' + line + '</p>').join('')}
+      ${shots.length ? '<div class="project-media">' + shots.map((pic,i) => '<a href="assets/projects/' + pic + '.webp" target="_blank" rel="noopener" aria-label="Open ' + p.name + ' project image ' + (i+1) + '"><img src="assets/projects/' + pic + '.webp" alt="' + p.name + ' project image ' + (i+1) + '"></a>').join('') + '</div>' : ''}
       <div class="actions">
-        ${p.repo ? '<a href="' + gh + p.repo + '" class="btn ink">' + icon('github') + 'View on GitHub</a>' : '<a href="#experience" class="btn outline">View experience</a>'}
+        ${p.repo ? '<a href="' + gh + p.repo + '" class="btn ink">' + icon('github') + 'View on GitHub</a>' : '<a href="' + liProjects + '" class="btn ink">' + icon('linkedin') + 'LinkedIn projects</a>'}
         ${p.doi ? '<a class="btn outline" href="' + doi + p.doi + '">' + icon('file') + 'Read paper</a>' : ''}
         ${p.demo ? '<a class="btn primary" href="' + p.demo + '">Try playground</a>' : ''}
       </div>
@@ -146,68 +162,22 @@ $$('.cite').forEach(button => button.addEventListener('click', async () => {
   }
 }));
 
-// A sampled wave surface sits behind the portrait. It only redraws on resize
-// or pointer movement and rests once its position settles.
-(() => {
-  const canvas = $('#field'), ctx = canvas.getContext('2d');
-  if (!ctx) return;
-  const hero = $('#home');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let w, h, mobile, frame = 0, target = 0, tilt = 0;
-  function resize() {
-    const ratio = Math.min(devicePixelRatio || 1, 2);
-    w = hero.clientWidth;
-    h = hero.clientHeight;
-    mobile = matchMedia('(max-width:760px)').matches;
-    canvas.width = Math.round(w * ratio);
-    canvas.height = Math.round(h * ratio);
-    ctx.setTransform(ratio,0,0,ratio,0,0);
-    draw();
-  }
-  function draw() {
-    ctx.clearRect(0,0,w,h);
-    const width = mobile ? w * 1.54 : Math.min(w,1760);
-    const height = mobile ? $('.portrait').offsetHeight * 1.17 : h;
-    const origin = mobile ? -width * .43 : (w-width)/2;
-    const rows = mobile ? 32 : 45;
-    const pitch = mobile ? 4.2 : 5.25;
-    const start = mobile ? .21 : w < 1050 ? .455 : .39;
-    const end = (w-origin)/width + .03;
-    ctx.fillStyle = '#164dff';
-    for (let u=start;u<end;u+=pitch/width) {
-      const fade = Math.max(0, Math.min(1, (u-start)/(mobile ? .12 : .225)));
-      const angle = 14.8 * (u-.555) + tilt*.28;
-      for (let j=0;j<rows;j++) {
-        const v = j/(rows-1);
-        const x = origin + width * (u + .022*Math.sin(angle*.85 + v*2.6));
-        const base = .774 - (u-.45)*.51;
-        const depth = .09*Math.sin(angle*1.3);
-        const wave = -.19*Math.cos(angle+(v-.5)*2.45) + .065*Math.sin(angle*1.8-v*2.9);
-        const y = h - height + height*(base + wave + (v-.5)*(.29 + depth) + tilt*.055);
-        const intensity = Math.pow(Math.sin(v*Math.PI),.63);
-        const margin = !mobile && w < 1050 ? Math.max(0,Math.min(1,(x/w-.495)*13)) : 1;
-        ctx.globalAlpha = (.28+.64*intensity) * fade * margin;
-        const radius = (mobile ? .87 : 1.04) * (.58+.55*intensity) * (.6+.4*fade);
-        ctx.beginPath();
-        ctx.arc(x,y,radius,0,2*Math.PI);
-        ctx.fill();
-      }
-    }
-  }
-  function ease() {
-    tilt += (target - tilt) * .105;
-    draw();
-    frame = Math.abs(tilt - target) > .008 ? requestAnimationFrame(ease) : 0;
-  }
-  function move(value) {
-    if (reduced.matches || mobile) return;
-    target = value;
-    if (!frame) frame = requestAnimationFrame(ease);
-  }
-  hero.addEventListener('pointermove', e => {
-    if (e.pointerType === 'mouse') move((e.clientY-hero.getBoundingClientRect().top)/h - .5);
-  });
-  hero.addEventListener('pointerleave', () => move(0));
-  resize();
-  new ResizeObserver(resize).observe(hero);
-})();
+const themeButton = $('.theme-switch');
+const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+function setTheme(mode) {
+  document.documentElement.dataset.theme = mode;
+  const dark = mode === 'dark';
+  themeButton.title = 'Switch to ' + (dark ? 'light' : 'dark') + ' mode';
+  themeButton.setAttribute('aria-label',themeButton.title);
+  $('meta[name="theme-color"]').content = dark ? '#0b101b' : '#ffffff';
+  dispatchEvent(new Event('themechange'));
+}
+setTheme(document.documentElement.dataset.theme || 'light');
+themeButton.addEventListener('click', () => {
+  const mode = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  setTheme(mode);
+  try { localStorage.setItem('portfolio-theme', mode); } catch {}
+});
+systemTheme.addEventListener('change', e => {
+  try { if (!localStorage.getItem('portfolio-theme')) setTheme(e.matches ? 'dark' : 'light'); } catch {}
+});

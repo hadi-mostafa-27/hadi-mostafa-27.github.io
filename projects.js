@@ -3,7 +3,7 @@ const projects = [
   {
     id: 'federated', name: 'Federated chest X-ray analysis', topic: 'Healthcare AI',
     image: 'federated', repo: 'health-ai-federated-learning-client', doi: '11794795',
-    stack: ['Python', 'PyTorch', 'PySide6', 'SQLite', 'Grad-CAM'],
+    stack: ['Python', 'PyTorch', 'PySide6', 'DenseNet121', 'SQLite', 'Grad-CAM'],
     summary: 'Training a pneumonia classifier across simulated hospitals while keeping X-rays local.',
     body: [
       'I built a desktop simulator that splits a public chest X-ray dataset among virtual hospitals. Some sites have fewer images or a much higher proportion of pneumonia cases. Each site trains locally, then contributes a model update.',
@@ -24,7 +24,7 @@ const projects = [
   },
   {
     id: 'drive', name: 'DriveSafe', topic: 'Embedded systems',
-    image: 'drive', repo: 'DriveSafe', stack: ['Python', 'YOLOv8', 'OpenCV', 'MQTT', 'ESP32'],
+    image: 'drive', repo: 'DriveSafe', stack: ['Python', 'YOLOv8', 'PyQt5', 'OpenCV', 'MQTT', 'ESP32'],
     summary: 'A driver monitoring prototype that turns visual cues into buzzer and LED alerts.',
     body: [
       'A phone in view, prolonged eye closure, and a head turned away from the road are different signals. I combined object detection, eye aspect ratio, and head pose in one webcam pipeline.',
@@ -42,7 +42,7 @@ const projects = [
   },
   {
     id: 'medxfer', name: 'MedXfer', topic: 'Healthcare AI',
-    repo: 'TransferLearning', stack: ['Python', 'ResNet-18', 'Transfer learning', 'Inference API'],
+    repo: 'TransferLearning', stack: ['Python', 'ResNet-18', 'Transfer learning', 'FastAPI', 'React'],
     summary: 'Chest X-ray classification from a pretrained network to a web interface.',
     body: [
       'I adapted a ResNet-18 model pretrained on ImageNet to distinguish normal chest X-rays from those labeled for pneumonia. I connected the trained model to an inference API and a web interface.',
@@ -51,7 +51,7 @@ const projects = [
   },
   {
     id: 'digital-twin', name: 'Healthcare digital twin', topic: 'Healthcare AI',
-    detailImage: 'twin', status: 'BAU research internship', stack: ['Hybrid databases', '3D anatomy', 'AI assistant', 'Access control'],
+    detailImage: 'twin', status: 'BAU research internship', stack: ['Node.js', 'MySQL', 'MongoDB', 'Spline', 'OpenRouter'],
     summary: 'A single view of records from three simulated hospitals, with interactive anatomy models.',
     body: [
       'During a research internship at Beirut Arab University, I co-developed a platform for exploring records distributed across three hospital databases. The prototype combined relational and document storage.',
@@ -68,12 +68,12 @@ const projects = [
     ]
   },
   {
-    id: 'emo', name: 'EMO', topic: 'Language models', repo: 'EMO',
+    id: 'emo', name: 'EMO v2', topic: 'Language models', repo: 'EMO',
     stack: ['Python', 'FastAPI', 'LLM', 'RAG', 'ChromaDB'],
     summary: 'A cinema chatbot that uses mood and conversation history to recommend films.',
     body: [
       'A request for a film often starts with a feeling. EMO interprets that cue together with a viewer’s earlier choices, retrieves possible matches, and reorders them before composing a reply.',
-      'The project explores how routing, retrieval, critique, and conversational memory work together in a multi-agent system.'
+      'The system uses four layers of memory, from the current exchange to longer-term preferences, to keep recommendations consistent across a conversation.'
     ]
   },
   {
@@ -105,11 +105,41 @@ const projects = [
     ]
   },
   {
-    id: 'simulator', name: 'Hybrid encryption simulator', topic: 'Software', repo: 'Cryptography-in-ransomeware',
+    id: 'simulator', name: 'Crypto-LAB · Hybrid encryption simulator', topic: 'Software', repo: 'Cryptography-in-ransomeware',
     stack: ['Python', 'Applied cryptography', 'Data recovery'],
     summary: 'An educational demonstration of file protection and recovery.',
     body: [
       'This coursework project illustrates the roles of symmetric and asymmetric encryption in a file protection workflow. It includes a backup and restore exercise to demonstrate why key management matters for recovery.'
     ]
+  },
+  {
+    id:'faces', name:'Face detection & recognition', topic:'Computer vision',
+    stack:['Python','OpenCV','Haar cascades','LBPH'],
+    summary:'A face recognition pipeline that can flag an uncertain match.',
+    body:['I used Haar cascades to locate faces and trained a local binary patterns histogram (LBPH) model to recognize six enrolled participants.','I resized the training images, equalized their histograms and added horizontally flipped samples. The application displays a confidence-based label for each detection, including uncertain or unknown results.']
+  },
+  {
+    id:'sift', name:'Visual localization & drone routes', topic:'Computer vision',
+    stack:['Python','OpenCV','SIFT','RANSAC','PyQt6'],
+    summary:'Matching ground-level images to a map and plotting a simulated flight path.',
+    body:['I built a PyQt6 app that finds distinctive features in each camera image and matches them to a reference map using SIFT.','After filtering ambiguous matches with Lowe’s ratio test, I estimated a homography with RANSAC. The map displays each estimated location as a pin and animates the simulated drone along the route.']
+  },
+  {
+    id:'flow', name:'Optical flow motion tracking', topic:'Computer vision',
+    stack:['OpenCV','Python','Lucas–Kanade','Farnebäck','MOG2'],
+    summary:'Comparing how individual points and entire regions move across video frames.',
+    body:['I tracked Shi–Tomasi corners with Lucas–Kanade optical flow and compared their trajectories with a dense Farnebäck motion map.','I also used MOG2 background subtraction to separate moving objects from the scene. The overlays make it easier to compare which movements each method captures.']
+  },
+  {
+    id:'access', name:'Microprocessor access control', topic:'Embedded systems',
+    stack:['Digital I/O','DIP switches','LCD','Microprocessors'],
+    summary:'A breadboard prototype with two-stage ID and password verification.',
+    body:['I assembled a circuit that guides a user through ID and password checks on a 16×2 LCD. DIP switches set the binary input and push buttons confirm each step.','I wired a seven-segment display, LEDs and supporting logic to give immediate feedback as the user moves through the verification sequence.']
+  },
+  {
+    id:'sorting', name:'Bogo Sort vs. Merge Sort', topic:'Software',
+    stack:['Python','Matplotlib','Algorithms'],
+    summary:'An animated comparison of repeated shuffling and recursive sorting.',
+    body:['For a team lab, we visualized two sorting algorithms in Python with Matplotlib. Each step shows how the values change as Bogo Sort shuffles them or Merge Sort combines smaller sorted groups.','Watching both methods work on the same problem makes the difference in their efficiency visible.']
   }
 ];
